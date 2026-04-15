@@ -1,0 +1,40 @@
+Design a 4-screen mobile flow for Manakir, a female-only beauty marketplace app for Saudi Arabia. RTL layout (Arabic). Luxury-feminine aesthetic: soft rose gold (#B76E79), warm cream (#FFF8F0), deep plum (#4A1942), charcoal text (#2D2D2D). Use Tajawal font. 390x844 frame.
+
+Screen 1: Home / Discovery
+- Top: "مناكير" logo + location pill showing "القطيف" (Al-Qatif) with a map pin icon
+- Search bar with placeholder "ابحثي عن خدمة أو صالون..." (Search for a service or salon)
+- Horizontal scrollable category chips: الكل | صالونات | مستقلات | خدمة منزلية (All | Salons | Freelancers | Home Visit)
+- A promotional banner card (placeholder image, rounded, soft shadow)
+- Section title "الأعلى تقييماً" (Top Rated) with a "عرض الكل" (View All) link
+- Vertical list of salon cards, each showing: salon photo (left/right for RTL), salon name in Arabic, star rating + review count, distance "٢.٣ كم", a tag showing "خدمة منزلية متاحة" (Home visit available) if applicable, starting price "من ٨٠ ر.س"
+- Bottom navigation: الرئيسية | بحث | حجوزاتي | المحفظة | حسابي (Home | Search | My Bookings | Wallet | Profile). Home tab is active.
+
+Screen 2: Store Detail
+- Hero image of the salon (placeholder) with a back arrow (right side for RTL) and a heart/favorite icon (left side)
+- Salon name, star rating, review count, distance, address line
+- A prominent toggle/segmented control at the top of the content area: "في الصالون" | "خدمة منزلية" (At Salon | Home Visit). This must appear BEFORE the service list.
+- If "Home Visit" is selected, show an address input field: "أدخلي عنوانك" (Enter your address) with a map pin icon
+- Section: "الخدمات" (Services) — list of service cards grouped by category (e.g., شعر Hair, أظافر Nails, بشرة Skin). Each card shows: service name, duration (e.g., "٣٠ دقيقة"), price (e.g., "١٢٠ ر.س"), and an "أضيفي" (Add) button
+- Section: "المختصات" (Specialists) — horizontal scrollable avatars with names. Tapping one filters the service list to show only that specialist's services.
+- Floating bottom bar: shows item count + running total (e.g., "٣ خدمات · ٣٥٠ ر.س") + "التالي" (Next) button
+
+Screen 3: Slot Builder
+- Title: "تفاصيل الحجز" (Booking Details)
+- A numbered list of slots the customer has added. Each slot card shows:
+  - Slot number: "#١"
+  - Service name: e.g., "قص شعر"
+  - Person label field (text input): "لمن هذه الخدمة؟" (Who is this service for?) — shows only when more than one slot exists
+  - Specialist selector: shows assigned specialist avatar + name, or "أي مختصة متاحة" (Any available). Tappable to change.
+  - Duration: "٣٠ دقيقة"
+  - Price: "١٢٠ ر.س"
+- Each slot has a reorder handle (drag dots) and a delete (trash) icon
+- A dashed "+ أضيفي خدمة أخرى" (Add another service) button at the bottom of the list
+- Summary bar at bottom: total duration, total price, travel fee (if home visit), and "اختاري الوقت" (Choose Time) button
+
+Screen 4: Time Selection
+- Title: "اختاري الوقت" (Choose Time)
+- Date selector: horizontal scrollable day pills showing day name + date number. Today is highlighted.
+- Below the date:
+  - Variant A (bookings exist on this day): a grid of available time chips (e.g., "٩:٠٠ ص", "٩:٤٥ ص", "١٠:٣٠ ص"). Available = rose gold outline, tappable. Unavailable = greyed out with a subtle strikethrough. The chip shows the start time. Below the grid, a note: "مدة الحجز: ساعة و ١٥ دقيقة" (Booking duration: 1h 15min)
+  - Variant B (full day is free): a time picker wheel/scroll (hour + minute + AM/PM) instead of the grid. A note: "اليوم متاح بالكامل — اختاري أي وقت" (Full day available — choose any time)
+- A summary card at the bottom showing: selected date + time, total duration, total price, and "مراجعة الحجز" (Review Booking) button

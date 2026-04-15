@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import {
   FlatList,
   Platform,
+  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -11,36 +12,27 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { CategoryPill } from "@/components/CategoryPill";
-import { ServiceCard } from "@/components/ServiceCard";
-import { categories, services } from "@/constants/data";
+import { SalonCard } from "@/components/SalonCard";
+import { salons } from "@/constants/data";
 import { useColors } from "@/hooks/useColors";
 
 export default function SearchScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const isWeb = Platform.OS === "web";
-
   const topPadding = isWeb ? 67 : insets.top;
 
-  const filteredServices = useMemo(() => {
-    let result = services;
-    if (selectedCategory) {
-      result = result.filter((s) => s.categoryId === selectedCategory);
-    }
-    if (query.trim()) {
-      const q = query.trim().toLowerCase();
-      result = result.filter(
-        (s) =>
-          s.nameAr.includes(q) ||
-          s.name.toLowerCase().includes(q) ||
-          s.descriptionAr.includes(q)
-      );
-    }
-    return result;
-  }, [query, selectedCategory]);
+  const filteredSalons = useMemo(() => {
+    if (!query.trim()) return salons;
+    const q = query.trim().toLowerCase();
+    return salons.filter(
+      (s) =>
+        s.nameAr.includes(q) ||
+        s.name.toLowerCase().includes(q) ||
+        s.addressAr.includes(q)
+    );
+  }, [query]);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background, paddingTop: topPadding + 16 }]}>
@@ -64,42 +56,27 @@ export default function SearchScreen() {
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="ابحثي عن خدمة، صالون، او فنانة..."
+          placeholder="ابحثي عن خدمة أو صالون..."
           placeholderTextColor={colors.mutedForeground}
           style={[styles.searchInput, { color: colors.foreground, fontFamily: "Tajawal_400Regular" }]}
           autoFocus
         />
         {query.length > 0 && (
-          <Feather name="x" size={18} color={colors.mutedForeground} onPress={() => setQuery("")} />
+          <Pressable onPress={() => setQuery("")}>
+            <Feather name="x" size={18} color={colors.mutedForeground} />
+          </Pressable>
         )}
       </View>
 
-      <View style={styles.categoriesSection}>
-        <FlatList
-          horizontal
-          data={[{ id: "all", name: "All", nameAr: "الكل", icon: "grid" as const }, ...categories]}
-          keyExtractor={(item) => item.id}
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.categoriesList}
-          renderItem={({ item }) => (
-            <CategoryPill
-              category={item}
-              isSelected={item.id === "all" ? selectedCategory === null : selectedCategory === item.id}
-              onPress={() => setSelectedCategory(item.id === "all" ? null : item.id)}
-            />
-          )}
-        />
-      </View>
-
       <FlatList
-        data={filteredServices}
+        data={filteredSalons}
         keyExtractor={(item) => item.id}
         contentContainerStyle={[styles.resultsList, { paddingBottom: isWeb ? 84 + 34 : 100 }]}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
-          <ServiceCard
-            service={item}
-            onPress={() => router.push({ pathname: "/service-detail", params: { id: item.id } })}
+          <SalonCard
+            salon={item}
+            onPress={() => router.push({ pathname: "/store-detail", params: { id: item.id } })}
           />
         )}
         ListEmptyComponent={
@@ -119,51 +96,17 @@ export default function SearchScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  header: {
-    paddingHorizontal: 20,
-    marginBottom: 16,
-  },
-  title: {
-    fontSize: 28,
-    textAlign: "right",
-  },
+  container: { flex: 1 },
+  header: { paddingHorizontal: 20, marginBottom: 16 },
+  title: { fontSize: 28, textAlign: "right" },
   searchBar: {
-    flexDirection: "row-reverse",
-    alignItems: "center",
-    marginHorizontal: 20,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderWidth: 1,
-    gap: 10,
+    flexDirection: "row-reverse", alignItems: "center",
+    marginHorizontal: 20, paddingHorizontal: 16, paddingVertical: 12,
+    borderWidth: 1, gap: 10, marginBottom: 16,
   },
-  searchInput: {
-    flex: 1,
-    fontSize: 14,
-    textAlign: "right",
-  },
-  categoriesSection: {
-    marginVertical: 16,
-  },
-  categoriesList: {
-    paddingHorizontal: 20,
-    paddingRight: 10,
-  },
-  resultsList: {
-    paddingHorizontal: 20,
-  },
-  empty: {
-    alignItems: "center",
-    justifyContent: "center",
-    paddingTop: 80,
-    gap: 12,
-  },
-  emptyText: {
-    fontSize: 16,
-  },
-  emptySubtext: {
-    fontSize: 13,
-  },
+  searchInput: { flex: 1, fontSize: 14, textAlign: "right" },
+  resultsList: { paddingHorizontal: 20 },
+  empty: { alignItems: "center", justifyContent: "center", paddingTop: 80, gap: 12 },
+  emptyText: { fontSize: 16 },
+  emptySubtext: { fontSize: 13 },
 });

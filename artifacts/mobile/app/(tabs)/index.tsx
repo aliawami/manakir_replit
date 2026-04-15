@@ -15,24 +15,21 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { ArtistCard } from "@/components/ArtistCard";
-import { CategoryPill } from "@/components/CategoryPill";
+import { SalonCard } from "@/components/SalonCard";
 import { SectionHeader } from "@/components/SectionHeader";
-import { ServiceCard } from "@/components/ServiceCard";
-import { artists, categories, services } from "@/constants/data";
+import { filterChips, salons, type FilterChip } from "@/constants/data";
 import { useColors } from "@/hooks/useColors";
 
 export default function HomeScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedFilter, setSelectedFilter] = useState<FilterChip>("all");
   const isWeb = Platform.OS === "web";
-
-  const filteredServices = selectedCategory
-    ? services.filter((s) => s.categoryId === selectedCategory)
-    : services;
-
   const topPadding = isWeb ? 67 : insets.top;
+
+  const filteredSalons = selectedFilter === "home"
+    ? salons.filter((s) => s.homeVisit)
+    : salons;
 
   return (
     <ScrollView
@@ -40,31 +37,27 @@ export default function HomeScreen() {
       contentContainerStyle={{ paddingBottom: isWeb ? 84 + 34 : 100 }}
       showsVerticalScrollIndicator={false}
     >
-      <View style={[styles.headerSection, { paddingTop: topPadding + 16 }]}>
-        <LinearGradient
-          colors={[colors.primary, colors.plum]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={[styles.heroBanner, { borderRadius: colors.radius }]}
-        >
-          <View style={styles.heroContent}>
-            <Text style={[styles.heroGreeting, { fontFamily: "Tajawal_400Regular" }]}>
-              مرحبا بك في
-            </Text>
-            <Text style={[styles.heroTitle, { fontFamily: "Tajawal_700Bold" }]}>
-              مناكير
-            </Text>
-            <Text style={[styles.heroSubtitle, { fontFamily: "Tajawal_400Regular" }]}>
-              اكتشفي اجمل خدمات التجميل
-            </Text>
-          </View>
-          <View style={styles.heroDecor}>
-            <View style={[styles.decorCircle, styles.decorCircle1]} />
-            <View style={[styles.decorCircle, styles.decorCircle2]} />
-          </View>
-        </LinearGradient>
+      <View style={[styles.topBar, { paddingTop: topPadding + 12 }]}>
+        <Pressable style={[styles.notifBtn, { backgroundColor: colors.card, borderRadius: colors.radius - 4 }]}>
+          <Feather name="bell" size={20} color={colors.foreground} />
+          <View style={[styles.notifDot, { backgroundColor: colors.primary }]} />
+        </Pressable>
+        <View style={styles.topBarCenter}>
+          <Text style={[styles.logoText, { color: colors.primary, fontFamily: "Tajawal_700Bold" }]}>
+            مناكير
+          </Text>
+        </View>
+        <View style={[styles.locationPill, { backgroundColor: colors.card, borderRadius: colors.radius }]}>
+          <Text style={[styles.locationText, { color: colors.foreground, fontFamily: "Tajawal_500Medium" }]}>
+            القطيف
+          </Text>
+          <Feather name="map-pin" size={14} color={colors.primary} />
+        </View>
+      </View>
 
-        <View
+      <View style={styles.searchSection}>
+        <Pressable
+          onPress={() => router.push("/(tabs)/search")}
           style={[
             styles.searchBar,
             {
@@ -74,82 +67,81 @@ export default function HomeScreen() {
             },
           ]}
         >
+          <Feather name="sliders" size={16} color={colors.primary} />
+          <Text style={[styles.searchPlaceholder, { color: colors.mutedForeground, fontFamily: "Tajawal_400Regular" }]}>
+            ابحثي عن خدمة أو صالون...
+          </Text>
           <Feather name="search" size={18} color={colors.mutedForeground} />
-          <TextInput
-            placeholder="ابحثي عن خدمة او فنانة..."
-            placeholderTextColor={colors.mutedForeground}
-            style={[styles.searchInput, { color: colors.foreground, fontFamily: "Tajawal_400Regular" }]}
-            editable={false}
-            onPressIn={() => router.push("/(tabs)/search")}
-          />
+        </Pressable>
+      </View>
+
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.chipsList}
+      >
+        {filterChips.map((chip) => (
+          <Pressable
+            key={chip.key}
+            onPress={() => setSelectedFilter(chip.key)}
+            style={[
+              styles.chip,
+              {
+                backgroundColor: selectedFilter === chip.key ? colors.primary : colors.card,
+                borderColor: selectedFilter === chip.key ? colors.primary : colors.border,
+                borderRadius: colors.radius,
+              },
+            ]}
+          >
+            <Text
+              style={[
+                styles.chipText,
+                {
+                  color: selectedFilter === chip.key ? colors.primaryForeground : colors.foreground,
+                  fontFamily: "Tajawal_500Medium",
+                },
+              ]}
+            >
+              {chip.label}
+            </Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+
+      <View style={styles.promoSection}>
+        <LinearGradient
+          colors={[colors.primary, colors.plum]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[styles.promoBanner, { borderRadius: colors.radius }]}
+        >
+          <View style={styles.promoContent}>
+            <Text style={[styles.promoTag, { fontFamily: "Tajawal_500Medium" }]}>عرض خاص</Text>
+            <Text style={[styles.promoTitle, { fontFamily: "Tajawal_700Bold" }]}>
+              خصم ٢٠٪ على أول حجز
+            </Text>
+            <Text style={[styles.promoSubtitle, { fontFamily: "Tajawal_400Regular" }]}>
+              استخدمي كود MANAKIR20
+            </Text>
+          </View>
+          <View style={styles.promoDecor}>
+            <View style={[styles.decorCircle, styles.decorCircle1]} />
+            <View style={[styles.decorCircle, styles.decorCircle2]} />
+          </View>
+        </LinearGradient>
+      </View>
+
+      <View style={styles.salonSection}>
+        <SectionHeader title="الأعلى تقييماً" onSeeAll={() => {}} />
+        <View style={styles.salonsList}>
+          {filteredSalons.map((salon) => (
+            <SalonCard
+              key={salon.id}
+              salon={salon}
+              onPress={() => router.push({ pathname: "/store-detail", params: { id: salon.id } })}
+            />
+          ))}
         </View>
-      </View>
-
-      <View style={styles.categoriesSection}>
-        <SectionHeader title="الخدمات" />
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.categoriesList}
-        >
-          <CategoryPill
-            category={{ id: "all", name: "All", nameAr: "الكل", icon: "grid" }}
-            isSelected={selectedCategory === null}
-            onPress={() => setSelectedCategory(null)}
-          />
-          {categories.map((cat) => (
-            <CategoryPill
-              key={cat.id}
-              category={cat}
-              isSelected={selectedCategory === cat.id}
-              onPress={() => setSelectedCategory(cat.id)}
-            />
-          ))}
-        </ScrollView>
-      </View>
-
-      <View style={styles.section}>
-        <SectionHeader title="الفنانات المميزات" />
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.artistsList}
-        >
-          {artists.map((artist) => (
-            <ArtistCard key={artist.id} artist={artist} onPress={() => {}} />
-          ))}
-        </ScrollView>
-      </View>
-
-      <View style={styles.section}>
-        <SectionHeader title="الخدمات الشائعة" />
-        <View style={styles.servicesList}>
-          {filteredServices.slice(0, 4).map((service) => (
-            <ServiceCard
-              key={service.id}
-              service={service}
-              onPress={() => router.push({ pathname: "/service-detail", params: { id: service.id } })}
-            />
-          ))}
-        </View>
-      </View>
-
-      <View style={styles.section}>
-        <SectionHeader title="اكتشفي المزيد" />
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.discoverList}
-        >
-          {filteredServices.slice(4).map((service) => (
-            <ServiceCard
-              key={service.id}
-              service={service}
-              compact
-              onPress={() => router.push({ pathname: "/service-detail", params: { id: service.id } })}
-            />
-          ))}
-        </ScrollView>
       </View>
     </ScrollView>
   );
@@ -159,35 +151,114 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  headerSection: {
+  topBar: {
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    justifyContent: "space-between",
     paddingHorizontal: 20,
-    gap: 16,
+    marginBottom: 16,
+  },
+  topBarCenter: {
+    flex: 1,
+    alignItems: "center",
+  },
+  logoText: {
+    fontSize: 24,
+  },
+  locationPill: {
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    gap: 6,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  locationText: {
+    fontSize: 13,
+  },
+  notifBtn: {
+    width: 40,
+    height: 40,
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  notifDot: {
+    position: "absolute",
+    top: 8,
+    right: 10,
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+  },
+  searchSection: {
+    paddingHorizontal: 20,
+    marginBottom: 16,
+  },
+  searchBar: {
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 13,
+    borderWidth: 1,
+    gap: 10,
+  },
+  searchPlaceholder: {
+    flex: 1,
+    fontSize: 14,
+    textAlign: "right",
+  },
+  chipsList: {
+    paddingHorizontal: 20,
+    paddingRight: 10,
+    marginBottom: 20,
+    gap: 8,
+  },
+  chip: {
+    paddingHorizontal: 18,
+    paddingVertical: 9,
+    borderWidth: 1,
+  },
+  chipText: {
+    fontSize: 13,
+  },
+  promoSection: {
+    paddingHorizontal: 20,
     marginBottom: 24,
   },
-  heroBanner: {
+  promoBanner: {
     padding: 24,
     overflow: "hidden",
-    minHeight: 160,
+    minHeight: 130,
     justifyContent: "center",
   },
-  heroContent: {
+  promoContent: {
     zIndex: 1,
     alignItems: "flex-end",
   },
-  heroGreeting: {
-    color: "rgba(255,255,255,0.8)",
-    fontSize: 14,
+  promoTag: {
+    color: "rgba(255,255,255,0.7)",
+    fontSize: 12,
+    marginBottom: 4,
   },
-  heroTitle: {
+  promoTitle: {
     color: "#FFFFFF",
-    fontSize: 36,
-    marginVertical: 4,
+    fontSize: 20,
+    marginBottom: 4,
   },
-  heroSubtitle: {
+  promoSubtitle: {
     color: "rgba(255,255,255,0.85)",
-    fontSize: 14,
+    fontSize: 13,
   },
-  heroDecor: {
+  promoDecor: {
     position: "absolute",
     left: 0,
     top: 0,
@@ -200,49 +271,21 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255,255,255,0.08)",
   },
   decorCircle1: {
-    width: 160,
-    height: 160,
-    left: -40,
-    top: -30,
+    width: 140,
+    height: 140,
+    left: -30,
+    top: -20,
   },
   decorCircle2: {
-    width: 100,
-    height: 100,
-    left: 60,
-    bottom: -20,
+    width: 80,
+    height: 80,
+    left: 50,
+    bottom: -10,
   },
-  searchBar: {
-    flexDirection: "row-reverse",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderWidth: 1,
-    gap: 10,
-  },
-  searchInput: {
-    flex: 1,
-    fontSize: 14,
-    textAlign: "right",
-  },
-  categoriesSection: {
+  salonSection: {
     marginBottom: 24,
   },
-  categoriesList: {
+  salonsList: {
     paddingHorizontal: 20,
-    paddingRight: 10,
-  },
-  section: {
-    marginBottom: 24,
-  },
-  artistsList: {
-    paddingHorizontal: 20,
-    paddingRight: 8,
-  },
-  servicesList: {
-    paddingHorizontal: 20,
-  },
-  discoverList: {
-    paddingHorizontal: 20,
-    paddingRight: 8,
   },
 });

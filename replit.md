@@ -33,6 +33,14 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Typography**: Tajawal Arabic font (400/500/700 weights)
 - **Navigation**: 5 bottom tabs — Home, Search, Bookings, Wallet, Profile
 - **State**: AsyncStorage for bookings and wallet persistence, React Context for shared state
-- **Screens**: Home (hero + categories + artists + services), Search (filter + full-text), Bookings (filter by status), Wallet (balance + top-up + transactions), Profile (stats + menu), Service Detail (date/time picker + booking)
+- **Screens**:
+  - Home/Discovery: logo + location pill, search bar, category chips, promo banner, salon listing
+  - Search: full-text search across salons
+  - Store Detail: hero, salon/home-visit toggle, specialists filter, grouped service list, cart bottom bar
+  - Slot Builder: numbered slot cards, specialist assignment, person labels, add more, summary bar
+  - Time Selection: date picker, time grid (with availability) or free-day picker, booking confirmation
+  - Bookings: filter by status, multi-service booking cards with cancel
+  - Wallet: balance card, top-up, transactions
+  - Profile: stats, menu sections, logout
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.

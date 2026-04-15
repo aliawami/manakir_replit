@@ -29,13 +29,9 @@ function RootLayoutNav() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen
-        name="service-detail"
-        options={{
-          headerShown: false,
-          presentation: "card",
-        }}
-      />
+      <Stack.Screen name="store-detail" options={{ headerShown: false, presentation: "card" }} />
+      <Stack.Screen name="slot-builder" options={{ headerShown: false, presentation: "card" }} />
+      <Stack.Screen name="time-selection" options={{ headerShown: false, presentation: "card" }} />
     </Stack>
   );
 }
