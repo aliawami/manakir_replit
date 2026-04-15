@@ -43,7 +43,17 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
   - Booking Confirmed: animated checkmark, reference number (#MNK-...), mini summary, view details / back to home buttons
   - Order Detail: status badge (مجدول/مكتمل/ملغي), OTP check-in section with 4-digit code, full slot list, price breakdown, cancel/rate/complaint actions
   - Bookings: filter by status, clickable cards navigate to order detail
-  - Wallet: balance card, top-up, transactions
-  - Profile: stats, menu sections, logout
+  - Wallet: centered balance gradient card, top-up/withdraw buttons, loyalty points card with conversion (1pt=1 SAR), transaction history with filter tabs (الكل|إيداع|خصم|استرداد), colored icons per type
+  - Profile: avatar with camera edit, name/phone, Absher verification badge, menu items (عناويني, إعدادات الإشعارات, اللغة, عن مناكير, سياسة الإلغاء, تسجيل الخروج in red)
+  - Rating: per-specialist 5-star selectors (rose gold fill), optional comment per specialist, overall experience rating, submit button
+- **Provider View** (accessible at /dashboard): Salon owner experience with plum-dominant headers
+  - Provider Dashboard: plum gradient header with salon name, summary cards (today's bookings, monthly revenue, rating), upcoming bookings list with approve/reject for manual mode
+  - Provider Bookings: full booking list with status filter tabs, booking cards with customer name, reference, visit type badges
+  - Provider Booking Detail: plum header with customer info, slot breakdown, OTP entry (4-digit code input), check-in confirmation, complete service button after check-in, chat button
+  - Specialist Management: specialist cards with avatar, name, services count, active/inactive toggle; detail modal with assigned services and weekly working hours; FAB to add specialist
+  - Provider Settings: salon profile (name, description, edit photos), booking mode toggle (فوري/يتطلب موافقة), home visit toggle, working hours by day, service catalogue with edit/delete
+  - Provider Wallet: monthly revenue card, completed services summary
+- **Provider Context**: ProviderContext.tsx manages salon state — bookings with approve/reject/check-in/complete flow, specialist toggles, settings updates
+- **Navigation**: Provider has its own 5-tab bottom nav (لوحة التحكم, الحجوزات, المختصات, المحفظة, الإعدادات) with plum active color
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.

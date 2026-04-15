@@ -1,0 +1,33 @@
+Design a 4-screen mobile flow for the SALON PROVIDER view in Manakir. Same design system but with a plum (#4A1942) dominant header instead of rose gold to visually distinguish the provider experience. RTL, Arabic, Tajawal font, 390x844.
+
+Screen 1: Provider Dashboard
+- Header: salon name "صالون الجمال" + salon avatar
+- Today's summary cards row:
+  - "حجوزات اليوم: ٨" (Today's Bookings: 8)
+  - "الإيرادات هذا الشهر: ٤,٢٠٠ ر.س" (Revenue This Month)
+  - "التقييم: ٤.٧ ⭐" (Rating)
+- Section: "الحجوزات القادمة" (Upcoming Bookings) — list of booking cards showing:
+  - Customer first name, number of slots, total duration, start time
+  - Visit type badge: "في الصالون" or "منزلية"
+  - Status badge: "مجدول" or "طلب جديد" (New Request) with approve/reject buttons for MANUAL mode
+- Bottom navigation: لوحة التحكم | الحجوزات | المختصات | المحفظة | الإعدادات (Dashboard | Bookings | Specialists | Wallet | Settings)
+
+Screen 2: Provider Booking Detail
+- Customer name (first name only) + visit type badge
+- Full slot list: each slot showing person label, service, assigned specialist, time range, price
+- OTP entry section: 4-digit code input field. Label: "أدخلي رمز العميلة" (Enter customer's code). "تأكيد الحضور" (Confirm Attendance) button
+- After check-in: "إكمال الخدمة" (Complete Service) button appears
+- Chat button: "محادثة مع العميلة" (Chat with Customer)
+
+Screen 3: Specialist Management
+- Title: "المختصات" (Specialists)
+- List of specialist cards: avatar, name, services count, active/inactive toggle
+- Tapping a specialist shows: working hours per day (editable), assigned services (multi-select from salon catalogue), and a weekly schedule grid
+- "أضيفي مختصة" (Add Specialist) floating action button
+
+Screen 4: Provider Settings
+- Salon profile: name, description, photos (editable grid)
+- Booking mode toggle: "فوري" (Instant / AUTO) or "يتطلب موافقة" (Requires Approval / MANUAL)
+- Home visit toggle: "خدمة منزلية" (Home Visit) on/off. When on, show base address field for travel calculation
+- Working hours: day-by-day time range pickers
+- Service catalogue management: list of services with edit/delete, + "أضيفي خدمة" (Add Service) button
