@@ -10,14 +10,29 @@ export interface BookingSlot {
   personLabel: string;
 }
 
+export interface CompletedBookingSlot {
+  serviceNameAr: string;
+  specialistNameAr: string;
+  personLabel: string;
+  price: number;
+  duration: number;
+  durationAr: string;
+}
+
 export interface CompletedBooking {
   id: string;
+  referenceNumber: string;
+  otpCode: string;
   salonNameAr: string;
   salonId: string;
-  slots: { serviceNameAr: string; specialistNameAr: string; price: number }[];
+  salonAddressAr: string;
+  slots: CompletedBookingSlot[];
   date: string;
   time: string;
+  endTime: string;
   totalPrice: number;
+  servicesTotal: number;
+  travelFee: number;
   isHomeVisit: boolean;
   status: "upcoming" | "completed" | "cancelled";
 }
@@ -40,7 +55,7 @@ interface BookingsContextType {
   setHomeVisit: (value: boolean) => void;
   setHomeAddress: (address: string) => void;
   clearCart: () => void;
-  confirmBooking: (date: string, time: string) => void;
+  confirmBooking: (date: string, time: string) => CompletedBooking | null;
   cancelBooking: (id: string) => void;
   addFunds: (amount: number) => void;
   cartTotal: number;
@@ -49,10 +64,37 @@ interface BookingsContextType {
 
 const BookingsContext = createContext<BookingsContextType | undefined>(undefined);
 
-const BOOKINGS_KEY = "@manakir_bookings_v2";
+const BOOKINGS_KEY = "@manakir_bookings_v3";
 const WALLET_KEY = "@manakir_wallet";
 
 const emptyCart: CartState = { salonId: null, slots: [], isHomeVisit: false, homeAddress: "" };
+
+function generateRefNumber(): string {
+  const now = new Date();
+  const dateStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+  const seq = String(Math.floor(Math.random() * 9999) + 1).padStart(4, "0");
+  return `#MNK-${dateStr}-${seq}`;
+}
+
+function generateOtp(): string {
+  return Array.from({ length: 4 }, () => Math.floor(Math.random() * 10)).join("");
+}
+
+function addMinutesToTime(time: string, minutes: number): string {
+  const hourMatch = time.match(/(\d+)/);
+  if (!hourMatch) return time;
+  const isPM = time.includes("م");
+  const isNoon = time.includes("١٢");
+  let hour = parseInt(hourMatch[0].replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))), 10);
+  if (isNaN(hour)) return time;
+
+  const totalMins = hour * 60 + minutes;
+  const newHour = Math.floor(totalMins / 60) % 12 || 12;
+  const newMin = totalMins % 60;
+  const newPeriod = totalMins >= 720 ? "م" : "ص";
+  const toAr = (n: number) => String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[parseInt(d)]);
+  return `${toAr(newHour)}:${toAr(newMin).padStart(2, "٠")} ${newPeriod}`;
+}
 
 export function BookingsProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartState>(emptyCart);
@@ -121,29 +163,47 @@ export function BookingsProvider({ children }: { children: React.ReactNode }) {
 
   const clearCart = useCallback(() => setCart(emptyCart), []);
 
-  const confirmBooking = useCallback((date: string, time: string) => {
+  const confirmBooking = useCallback((date: string, time: string): CompletedBooking | null => {
+    let result: CompletedBooking | null = null;
     setCart((prev) => {
       if (!prev.salonId || prev.slots.length === 0) return prev;
-      const salon = require("@/constants/data").salons.find((s: any) => s.id === prev.salonId);
-      const total = prev.slots.reduce((sum, s) => sum + s.service.price, 0) + (prev.isHomeVisit ? 30 : 0);
+      const { salons, TRAVEL_FEE } = require("@/constants/data");
+      const salon = salons.find((s: any) => s.id === prev.salonId);
+      const servicesTotal = prev.slots.reduce((sum: number, s: BookingSlot) => sum + s.service.price, 0);
+      const travelFee = prev.isHomeVisit ? TRAVEL_FEE : 0;
+      const total = servicesTotal + travelFee;
+      const totalDuration = prev.slots.reduce((sum: number, s: BookingSlot) => sum + s.service.duration, 0);
+
       const booking: CompletedBooking = {
         id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
+        referenceNumber: generateRefNumber(),
+        otpCode: generateOtp(),
         salonNameAr: salon?.nameAr || "",
         salonId: prev.salonId,
+        salonAddressAr: salon?.addressAr || "",
         slots: prev.slots.map((s) => ({
           serviceNameAr: s.service.nameAr,
           specialistNameAr: s.specialist?.nameAr || "أي مختصة",
+          personLabel: s.personLabel,
           price: s.service.price,
+          duration: s.service.duration,
+          durationAr: s.service.durationAr,
         })),
         date,
         time,
+        endTime: addMinutesToTime(time, totalDuration),
         totalPrice: total,
+        servicesTotal,
+        travelFee,
         isHomeVisit: prev.isHomeVisit,
         status: "upcoming",
       };
+      result = booking;
       setBookings((b) => [booking, ...b]);
+      setWalletBalance((w) => Math.max(0, w - total));
       return emptyCart;
     });
+    return result;
   }, []);
 
   const cancelBooking = useCallback((id: string) => {

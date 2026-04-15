@@ -1,7 +1,7 @@
 import { Feather } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
-  Alert,
   FlatList,
   Platform,
   Pressable,
@@ -10,39 +10,36 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import * as Haptics from "expo-haptics";
 
 import { useBookings, type CompletedBooking } from "@/context/BookingsContext";
 import { useColors } from "@/hooks/useColors";
 
 type FilterType = "all" | "upcoming" | "completed" | "cancelled";
 
-function BookingCard({ booking, onCancel }: { booking: CompletedBooking; onCancel: () => void }) {
+function BookingCard({ booking }: { booking: CompletedBooking }) {
   const colors = useColors();
 
   const statusColors: Record<string, string> = {
-    upcoming: colors.primary,
-    completed: "#4CAF50",
+    upcoming: colors.accent,
+    completed: "#8A8A8A",
     cancelled: colors.destructive,
   };
   const statusLabels: Record<string, string> = {
-    upcoming: "قادم",
+    upcoming: "مجدول",
     completed: "مكتمل",
     cancelled: "ملغي",
   };
 
-  const handleCancel = () => {
-    if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    Alert.alert("إلغاء الحجز", "هل تريدين إلغاء هذا الحجز؟", [
-      { text: "لا", style: "cancel" },
-      { text: "نعم", style: "destructive", onPress: onCancel },
-    ]);
-  };
-
   return (
-    <View style={[styles.bookingCard, { backgroundColor: colors.card, borderRadius: colors.radius }]}>
+    <Pressable
+      onPress={() => router.push({ pathname: "/order-detail", params: { id: booking.id } })}
+      style={({ pressed }) => [
+        styles.bookingCard,
+        { backgroundColor: colors.card, borderRadius: colors.radius, opacity: pressed ? 0.95 : 1 },
+      ]}
+    >
       <View style={styles.bookingHeader}>
-        <View style={[styles.statusBadge, { backgroundColor: statusColors[booking.status] + "18", borderRadius: colors.radius - 8 }]}>
+        <View style={[styles.statusBadge, { backgroundColor: statusColors[booking.status] + "15", borderRadius: colors.radius - 8 }]}>
           <Text style={[styles.statusText, { color: statusColors[booking.status], fontFamily: "Tajawal_500Medium" }]}>
             {statusLabels[booking.status]}
           </Text>
@@ -83,39 +80,22 @@ function BookingCard({ booking, onCancel }: { booking: CompletedBooking; onCance
           </Text>
           <Feather name="clock" size={13} color={colors.mutedForeground} />
         </View>
-        {booking.isHomeVisit && (
-          <View style={styles.detailRow}>
-            <Text style={[styles.detailText, { color: colors.mutedForeground, fontFamily: "Tajawal_400Regular" }]}>
-              خدمة منزلية
-            </Text>
-            <Feather name="home" size={13} color={colors.mutedForeground} />
-          </View>
-        )}
       </View>
 
       <View style={styles.bookingFooter}>
-        {booking.status === "upcoming" && (
-          <Pressable
-            onPress={handleCancel}
-            style={[styles.cancelBtn, { backgroundColor: colors.destructive + "12", borderRadius: colors.radius - 8 }]}
-          >
-            <Text style={[styles.cancelText, { color: colors.destructive, fontFamily: "Tajawal_500Medium" }]}>
-              إلغاء
-            </Text>
-          </Pressable>
-        )}
+        <Feather name="chevron-left" size={18} color={colors.mutedForeground} />
         <Text style={[styles.bookingTotal, { color: colors.primary, fontFamily: "Tajawal_700Bold" }]}>
           {booking.totalPrice} ر.س
         </Text>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
 export default function BookingsScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { bookings, cancelBooking } = useBookings();
+  const { bookings } = useBookings();
   const [filter, setFilter] = useState<FilterType>("all");
   const isWeb = Platform.OS === "web";
   const topPadding = isWeb ? 67 : insets.top;
@@ -171,9 +151,7 @@ export default function BookingsScreen() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={[styles.list, { paddingBottom: isWeb ? 84 + 34 : 100 }]}
         showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <BookingCard booking={item} onCancel={() => cancelBooking(item.id)} />
-        )}
+        renderItem={({ item }) => <BookingCard booking={item} />}
         ListEmptyComponent={
           <View style={styles.empty}>
             <Feather name="calendar" size={48} color={colors.mutedForeground} />
@@ -220,8 +198,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 1, borderTopColor: "rgba(0,0,0,0.05)", paddingTop: 12,
   },
   bookingTotal: { fontSize: 17 },
-  cancelBtn: { paddingHorizontal: 16, paddingVertical: 6 },
-  cancelText: { fontSize: 12 },
   empty: { alignItems: "center", justifyContent: "center", paddingTop: 80, gap: 12 },
   emptyText: { fontSize: 16 },
   emptySubtext: { fontSize: 13 },

@@ -39,7 +39,10 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
   - Store Detail: hero, salon/home-visit toggle, specialists filter, grouped service list, cart bottom bar
   - Slot Builder: numbered slot cards, specialist assignment, person labels, add more, summary bar
   - Time Selection: date picker, time grid (with availability) or free-day picker, booking confirmation
-  - Bookings: filter by status, multi-service booking cards with cancel
+  - Review & Confirm: salon info card, slot breakdown mini-cards, price breakdown, wallet balance check, confirm button
+  - Booking Confirmed: animated checkmark, reference number (#MNK-...), mini summary, view details / back to home buttons
+  - Order Detail: status badge (مجدول/مكتمل/ملغي), OTP check-in section with 4-digit code, full slot list, price breakdown, cancel/rate/complaint actions
+  - Bookings: filter by status, clickable cards navigate to order detail
   - Wallet: balance card, top-up, transactions
   - Profile: stats, menu sections, logout
 

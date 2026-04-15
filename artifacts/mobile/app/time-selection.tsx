@@ -21,7 +21,7 @@ import { useColors } from "@/hooks/useColors";
 export default function TimeSelectionScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { cart, cartTotal, cartDuration, confirmBooking } = useBookings();
+  const { cart, cartTotal, cartDuration } = useBookings();
   const [selectedDateIdx, setSelectedDateIdx] = useState(0);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const isWeb = Platform.OS === "web";
@@ -47,19 +47,16 @@ export default function TimeSelectionScreen() {
       Alert.alert("تنبيه", "الرجاء اختيار وقت الموعد");
       return;
     }
-    if (Platform.OS !== "web") Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
 
     const timeLabel = hasBookings
       ? timeSlots.find((t) => t.time === selectedTime)?.label || selectedTime
       : selectedTime;
 
-    confirmBooking(selectedDate.full, timeLabel);
-
-    Alert.alert(
-      "تم الحجز بنجاح!",
-      `تم حجزك يوم ${selectedDate.full}\nالساعة ${timeLabel}`,
-      [{ text: "حسناً", onPress: () => router.dismissAll() }]
-    );
+    router.push({
+      pathname: "/review-confirm",
+      params: { date: selectedDate.full, time: timeLabel },
+    });
   };
 
   return (

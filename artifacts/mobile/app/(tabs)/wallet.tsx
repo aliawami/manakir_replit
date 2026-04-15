@@ -1,7 +1,7 @@
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
-import React, { useState } from "react";
+import React from "react";
 import {
   Alert,
   Platform,
@@ -23,7 +23,6 @@ export default function WalletScreen() {
   const insets = useSafeAreaInsets();
   const { walletBalance, addFunds, bookings } = useBookings();
   const isWeb = Platform.OS === "web";
-
   const topPadding = isWeb ? 67 : insets.top;
 
   const recentTransactions = bookings
@@ -31,16 +30,16 @@ export default function WalletScreen() {
     .slice(0, 5)
     .map((b) => ({
       id: b.id,
-      label: b.serviceNameAr,
-      amount: -b.price,
+      label: b.salonNameAr,
+      amount: -b.totalPrice,
       date: b.date,
     }));
 
   const handleTopUp = (amount: number) => {
     if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     Alert.alert(
-      "اضافة رصيد",
-      `هل تريدين اضافة ${amount} ر.س الى محفظتك؟`,
+      "إضافة رصيد",
+      `هل تريدين إضافة ${amount} ر.س إلى محفظتك؟`,
       [
         { text: "لا", style: "cancel" },
         {
@@ -90,7 +89,7 @@ export default function WalletScreen() {
 
       <View style={styles.topUpSection}>
         <Text style={[styles.sectionTitle, { color: colors.foreground, fontFamily: "Tajawal_700Bold" }]}>
-          اضافة رصيد
+          إضافة رصيد
         </Text>
         <View style={styles.topUpGrid}>
           {topUpAmounts.map((amount) => (
@@ -120,7 +119,7 @@ export default function WalletScreen() {
 
       <View style={styles.transactionsSection}>
         <Text style={[styles.sectionTitle, { color: colors.foreground, fontFamily: "Tajawal_700Bold" }]}>
-          المعاملات الاخيرة
+          المعاملات الأخيرة
         </Text>
         {recentTransactions.length === 0 ? (
           <View style={styles.emptyTransactions}>
@@ -155,101 +154,30 @@ export default function WalletScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  header: {
-    paddingHorizontal: 20,
-    marginBottom: 20,
-  },
-  title: {
-    fontSize: 28,
-    textAlign: "right",
-  },
-  balanceSection: {
-    paddingHorizontal: 20,
-    marginBottom: 28,
-  },
-  balanceCard: {
-    padding: 24,
-  },
-  balanceHeader: {
-    flexDirection: "row-reverse",
-    alignItems: "center",
-    gap: 10,
-    marginBottom: 16,
-  },
-  balanceLabel: {
-    fontSize: 14,
-    color: "rgba(255,255,255,0.8)",
-  },
-  balanceAmount: {
-    fontSize: 36,
-    color: "#FFFFFF",
-    textAlign: "right",
-    marginBottom: 4,
-  },
-  balanceSubtext: {
-    fontSize: 12,
-    color: "rgba(255,255,255,0.6)",
-    textAlign: "right",
-  },
-  topUpSection: {
-    paddingHorizontal: 20,
-    marginBottom: 28,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    textAlign: "right",
-    marginBottom: 14,
-  },
-  topUpGrid: {
-    flexDirection: "row-reverse",
-    flexWrap: "wrap",
-    gap: 12,
-  },
-  topUpBtn: {
-    width: "47%",
-    alignItems: "center",
-    paddingVertical: 18,
-    borderWidth: 1,
-  },
-  topUpAmount: {
-    fontSize: 22,
-  },
-  topUpCurrency: {
-    fontSize: 12,
-    marginTop: 2,
-  },
-  transactionsSection: {
-    paddingHorizontal: 20,
-  },
-  emptyTransactions: {
-    alignItems: "center",
-    paddingVertical: 40,
-    gap: 12,
-  },
-  emptyText: {
-    fontSize: 14,
-  },
+  container: { flex: 1 },
+  header: { paddingHorizontal: 20, marginBottom: 20 },
+  title: { fontSize: 28, textAlign: "right" },
+  balanceSection: { paddingHorizontal: 20, marginBottom: 28 },
+  balanceCard: { padding: 24 },
+  balanceHeader: { flexDirection: "row-reverse", alignItems: "center", gap: 10, marginBottom: 16 },
+  balanceLabel: { fontSize: 14, color: "rgba(255,255,255,0.8)" },
+  balanceAmount: { fontSize: 36, color: "#FFFFFF", textAlign: "right", marginBottom: 4 },
+  balanceSubtext: { fontSize: 12, color: "rgba(255,255,255,0.6)", textAlign: "right" },
+  topUpSection: { paddingHorizontal: 20, marginBottom: 28 },
+  sectionTitle: { fontSize: 18, textAlign: "right", marginBottom: 14 },
+  topUpGrid: { flexDirection: "row-reverse", flexWrap: "wrap", gap: 12 },
+  topUpBtn: { width: "47%", alignItems: "center", paddingVertical: 18, borderWidth: 1 },
+  topUpAmount: { fontSize: 22 },
+  topUpCurrency: { fontSize: 12, marginTop: 2 },
+  transactionsSection: { paddingHorizontal: 20 },
+  emptyTransactions: { alignItems: "center", paddingVertical: 40, gap: 12 },
+  emptyText: { fontSize: 14 },
   txRow: {
-    flexDirection: "row-reverse",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingVertical: 14,
-    borderBottomWidth: 1,
+    flexDirection: "row-reverse", justifyContent: "space-between",
+    alignItems: "center", paddingVertical: 14, borderBottomWidth: 1,
   },
-  txDetails: {
-    alignItems: "flex-end",
-  },
-  txLabel: {
-    fontSize: 14,
-  },
-  txDate: {
-    fontSize: 11,
-    marginTop: 2,
-  },
-  txAmount: {
-    fontSize: 15,
-  },
+  txDetails: { alignItems: "flex-end" },
+  txLabel: { fontSize: 14 },
+  txDate: { fontSize: 11, marginTop: 2 },
+  txAmount: { fontSize: 15 },
 });
