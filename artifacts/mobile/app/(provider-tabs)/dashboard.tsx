@@ -52,8 +52,11 @@ export default function DashboardScreen() {
         style={[styles.headerGradient, { paddingTop: topPadding + 16 }]}
       >
         <View style={styles.headerRow}>
-          <Pressable style={[styles.notifBtn, { backgroundColor: "rgba(255,255,255,0.15)" }]}>
-            <Feather name="bell" size={18} color="rgba(255,255,255,0.9)" />
+          <Pressable
+            onPress={() => router.push("/(tabs)")}
+            style={[styles.notifBtn, { backgroundColor: "rgba(255,255,255,0.15)" }]}
+          >
+            <Feather name="arrow-left" size={18} color="rgba(255,255,255,0.9)" />
           </Pressable>
           <View style={styles.headerInfo}>
             <Text style={[styles.salonName, { fontFamily: "Tajawal_700Bold" }]}>{salonName}</Text>

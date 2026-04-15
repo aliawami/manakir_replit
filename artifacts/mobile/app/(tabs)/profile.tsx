@@ -1,5 +1,6 @@
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import { router } from "expo-router";
 import React from "react";
 import {
   Alert,
@@ -144,6 +145,23 @@ export default function ProfileScreen() {
         <MenuItem icon="globe" label="اللغة" value="العربية" onPress={() => Alert.alert("اللغة", "ستتوفر هذه الميزة قريباً")} />
       </View>
 
+      <Pressable
+        onPress={() => {
+          if (Platform.OS !== "web") Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+          router.push("/(provider-tabs)/dashboard");
+        }}
+        style={({ pressed }) => [
+          styles.providerBtn,
+          { backgroundColor: colors.plum, borderRadius: colors.radius, opacity: pressed ? 0.9 : 1 },
+        ]}
+      >
+        <Feather name="briefcase" size={18} color="#FFF" />
+        <Text style={[styles.providerBtnText, { fontFamily: "Tajawal_700Bold" }]}>
+          الدخول كصالون
+        </Text>
+        <Feather name="chevron-left" size={18} color="rgba(255,255,255,0.6)" />
+      </Pressable>
+
       <View style={[styles.menuSection, { borderRadius: colors.radius }]}>
         <MenuItem icon="info" label="عن مناكير" onPress={() => Alert.alert("عن مناكير", "تطبيق مناكير — سوق الجمال الأول للنساء في السعودية")} />
         <View style={[styles.menuDivider, { backgroundColor: colors.border }]} />
@@ -202,4 +220,11 @@ const styles = StyleSheet.create({
   menuLabel: { fontSize: 14 },
   menuValue: { fontSize: 13 },
   menuDivider: { height: 1, marginHorizontal: 16 },
+
+  providerBtn: {
+    flexDirection: "row-reverse", alignItems: "center", justifyContent: "center",
+    marginHorizontal: 20, marginBottom: 16, paddingVertical: 16, gap: 10,
+    shadowColor: "#000", shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.15, shadowRadius: 8, elevation: 4,
+  },
+  providerBtnText: { color: "#FFF", fontSize: 15, flex: 1, textAlign: "center" },
 });
