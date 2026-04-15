@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "rJ7RCb_q82vqrStg_iD6k"
+uri = "file://artifacts/mobile/assets/images/icon.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "42j0uqgv3Wwhcig_UDbIG"
+uri = "file://artifacts/mobile/assets/images/hero-banner.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "_NjT2cYjH5KKH30cIo3GJ"
+uri = "file://artifacts/mobile/assets/images/category-nails.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "1kQ5PnebEzzuyYavOJTSY"
+uri = "file://artifacts/mobile/assets/images/category-makeup.png"
+type = "image"
+title = "generated_image"
