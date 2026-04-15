@@ -68,7 +68,7 @@ export default function OrderDetailScreen() {
   };
 
   const handleRate = () => {
-    Alert.alert("تقييم", "شكراً لتقييمك! سيتم إضافة ميزة التقييم قريباً.");
+    router.push({ pathname: "/rating", params: { bookingId: booking.id } });
   };
 
   const handleComplaint = () => {

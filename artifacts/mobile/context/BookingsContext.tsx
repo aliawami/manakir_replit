@@ -35,6 +35,18 @@ export interface CompletedBooking {
   travelFee: number;
   isHomeVisit: boolean;
   status: "upcoming" | "completed" | "cancelled";
+  rated?: boolean;
+}
+
+export type TransactionType = "deposit" | "debit" | "refund";
+
+export interface Transaction {
+  id: string;
+  type: TransactionType;
+  description: string;
+  amount: number;
+  date: string;
+  balanceAfter: number;
 }
 
 interface CartState {
@@ -48,6 +60,8 @@ interface BookingsContextType {
   cart: CartState;
   bookings: CompletedBooking[];
   walletBalance: number;
+  loyaltyPoints: number;
+  transactions: Transaction[];
   addToCart: (salonId: string, service: SalonService) => void;
   removeFromCart: (slotId: string) => void;
   updateSlotSpecialist: (slotId: string, specialist: Specialist | null) => void;
@@ -58,14 +72,18 @@ interface BookingsContextType {
   confirmBooking: (date: string, time: string) => CompletedBooking | null;
   cancelBooking: (id: string) => void;
   addFunds: (amount: number) => void;
+  convertPoints: () => void;
+  markRated: (bookingId: string) => void;
   cartTotal: number;
   cartDuration: number;
 }
 
 const BookingsContext = createContext<BookingsContextType | undefined>(undefined);
 
-const BOOKINGS_KEY = "@manakir_bookings_v3";
-const WALLET_KEY = "@manakir_wallet";
+const BOOKINGS_KEY = "@manakir_bookings_v4";
+const WALLET_KEY = "@manakir_wallet_v2";
+const POINTS_KEY = "@manakir_points";
+const TX_KEY = "@manakir_transactions";
 
 const emptyCart: CartState = { salonId: null, slots: [], isHomeVisit: false, homeAddress: "" };
 
@@ -83,11 +101,8 @@ function generateOtp(): string {
 function addMinutesToTime(time: string, minutes: number): string {
   const hourMatch = time.match(/(\d+)/);
   if (!hourMatch) return time;
-  const isPM = time.includes("م");
-  const isNoon = time.includes("١٢");
   let hour = parseInt(hourMatch[0].replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))), 10);
   if (isNaN(hour)) return time;
-
   const totalMins = hour * 60 + minutes;
   const newHour = Math.floor(totalMins / 60) % 12 || 12;
   const newMin = totalMins % 60;
@@ -96,10 +111,16 @@ function addMinutesToTime(time: string, minutes: number): string {
   return `${toAr(newHour)}:${toAr(newMin).padStart(2, "٠")} ${newPeriod}`;
 }
 
+function todayDateAr(): string {
+  return new Date().toLocaleDateString("ar-SA", { year: "numeric", month: "long", day: "numeric" });
+}
+
 export function BookingsProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartState>(emptyCart);
   const [bookings, setBookings] = useState<CompletedBooking[]>([]);
   const [walletBalance, setWalletBalance] = useState(500);
+  const [loyaltyPoints, setLoyaltyPoints] = useState(125);
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
 
   useEffect(() => {
     (async () => {
@@ -107,19 +128,32 @@ export function BookingsProvider({ children }: { children: React.ReactNode }) {
       if (stored) setBookings(JSON.parse(stored));
       const wallet = await AsyncStorage.getItem(WALLET_KEY);
       if (wallet) setWalletBalance(JSON.parse(wallet));
+      const pts = await AsyncStorage.getItem(POINTS_KEY);
+      if (pts) setLoyaltyPoints(JSON.parse(pts));
+      const txs = await AsyncStorage.getItem(TX_KEY);
+      if (txs) setTransactions(JSON.parse(txs));
     })();
   }, []);
 
-  useEffect(() => {
-    AsyncStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookings));
-  }, [bookings]);
-
-  useEffect(() => {
-    AsyncStorage.setItem(WALLET_KEY, JSON.stringify(walletBalance));
-  }, [walletBalance]);
+  useEffect(() => { AsyncStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookings)); }, [bookings]);
+  useEffect(() => { AsyncStorage.setItem(WALLET_KEY, JSON.stringify(walletBalance)); }, [walletBalance]);
+  useEffect(() => { AsyncStorage.setItem(POINTS_KEY, JSON.stringify(loyaltyPoints)); }, [loyaltyPoints]);
+  useEffect(() => { AsyncStorage.setItem(TX_KEY, JSON.stringify(transactions)); }, [transactions]);
 
   const cartTotal = cart.slots.reduce((sum, s) => sum + s.service.price, 0);
   const cartDuration = cart.slots.reduce((sum, s) => sum + s.service.duration, 0);
+
+  const addTransaction = useCallback((type: TransactionType, description: string, amount: number, balanceAfter: number) => {
+    const tx: Transaction = {
+      id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
+      type,
+      description,
+      amount,
+      date: todayDateAr(),
+      balanceAfter,
+    };
+    setTransactions((prev) => [tx, ...prev]);
+  }, []);
 
   const addToCart = useCallback((salonId: string, service: SalonService) => {
     const id = Date.now().toString() + Math.random().toString(36).substr(2, 9);
@@ -173,10 +207,11 @@ export function BookingsProvider({ children }: { children: React.ReactNode }) {
       const travelFee = prev.isHomeVisit ? TRAVEL_FEE : 0;
       const total = servicesTotal + travelFee;
       const totalDuration = prev.slots.reduce((sum: number, s: BookingSlot) => sum + s.service.duration, 0);
+      const refNum = generateRefNumber();
 
       const booking: CompletedBooking = {
         id: Date.now().toString() + Math.random().toString(36).substr(2, 9),
-        referenceNumber: generateRefNumber(),
+        referenceNumber: refNum,
         otpCode: generateOtp(),
         salonNameAr: salon?.nameAr || "",
         salonId: prev.salonId,
@@ -197,29 +232,65 @@ export function BookingsProvider({ children }: { children: React.ReactNode }) {
         travelFee,
         isHomeVisit: prev.isHomeVisit,
         status: "upcoming",
+        rated: false,
       };
       result = booking;
       setBookings((b) => [booking, ...b]);
-      setWalletBalance((w) => Math.max(0, w - total));
+      setWalletBalance((w) => {
+        const newBal = Math.max(0, w - total);
+        addTransaction("debit", `حجز ${refNum}`, -total, newBal);
+        return newBal;
+      });
+      const earnedPoints = Math.floor(total / 10);
+      setLoyaltyPoints((p) => p + earnedPoints);
       return emptyCart;
     });
     return result;
-  }, []);
+  }, [addTransaction]);
 
   const cancelBooking = useCallback((id: string) => {
-    setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status: "cancelled" as const } : b)));
-  }, []);
+    setBookings((prev) => prev.map((b) => {
+      if (b.id !== id) return b;
+      setWalletBalance((w) => {
+        const newBal = w + b.totalPrice;
+        addTransaction("refund", `استرداد ${b.referenceNumber}`, b.totalPrice, newBal);
+        return newBal;
+      });
+      return { ...b, status: "cancelled" as const };
+    }));
+  }, [addTransaction]);
 
   const addFunds = useCallback((amount: number) => {
-    setWalletBalance((prev) => prev + amount);
+    setWalletBalance((prev) => {
+      const newBal = prev + amount;
+      addTransaction("deposit", "شحن المحفظة", amount, newBal);
+      return newBal;
+    });
+  }, [addTransaction]);
+
+  const convertPoints = useCallback(() => {
+    if (loyaltyPoints <= 0) return;
+    const amount = loyaltyPoints;
+    setLoyaltyPoints(0);
+    setWalletBalance((prev) => {
+      const newBal = prev + amount;
+      addTransaction("deposit", "تحويل نقاط الولاء", amount, newBal);
+      return newBal;
+    });
+  }, [loyaltyPoints, addTransaction]);
+
+  const markRated = useCallback((bookingId: string) => {
+    setBookings((prev) => prev.map((b) => (b.id === bookingId ? { ...b, rated: true } : b)));
   }, []);
 
   return (
     <BookingsContext.Provider
       value={{
-        cart, bookings, walletBalance, addToCart, removeFromCart,
-        updateSlotSpecialist, updateSlotLabel, setHomeVisit, setHomeAddress,
-        clearCart, confirmBooking, cancelBooking, addFunds, cartTotal, cartDuration,
+        cart, bookings, walletBalance, loyaltyPoints, transactions,
+        addToCart, removeFromCart, updateSlotSpecialist, updateSlotLabel,
+        setHomeVisit, setHomeAddress, clearCart, confirmBooking,
+        cancelBooking, addFunds, convertPoints, markRated,
+        cartTotal, cartDuration,
       }}
     >
       {children}
