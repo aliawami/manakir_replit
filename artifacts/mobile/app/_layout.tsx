@@ -36,6 +36,8 @@ function RootLayoutNav() {
       <Stack.Screen name="booking-confirmed" options={{ headerShown: false, presentation: "card" }} />
       <Stack.Screen name="order-detail" options={{ headerShown: false, presentation: "card" }} />
       <Stack.Screen name="rating" options={{ headerShown: false, presentation: "card" }} />
+      <Stack.Screen name="booking-chat" options={{ headerShown: false, presentation: "card" }} />
+      <Stack.Screen name="complaint" options={{ headerShown: false, presentation: "card" }} />
       <Stack.Screen name="(provider-tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="provider-booking-detail" options={{ headerShown: false, presentation: "card" }} />
     </Stack>

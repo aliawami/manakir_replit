@@ -72,7 +72,11 @@ export default function OrderDetailScreen() {
   };
 
   const handleComplaint = () => {
-    Alert.alert("شكوى", "شكراً! سيتم مراجعة شكواك من فريق الدعم.");
+    router.push({ pathname: "/complaint", params: { bookingId: booking.id } });
+  };
+
+  const handleChat = () => {
+    router.push({ pathname: "/booking-chat", params: { bookingId: booking.id } });
   };
 
   const otpDigits = booking.otpCode?.split("") || ["0", "0", "0", "0"];
@@ -265,6 +269,18 @@ export default function OrderDetailScreen() {
               إلغاء الحجز
             </Text>
           </Pressable>
+          <Pressable
+            onPress={handleChat}
+            style={({ pressed }) => [
+              styles.chatBtn,
+              { backgroundColor: colors.primary, borderRadius: colors.radius, opacity: pressed ? 0.9 : 1 },
+            ]}
+          >
+            <Feather name="message-circle" size={16} color="#FFF" />
+            <Text style={[styles.chatBtnText, { fontFamily: "Tajawal_700Bold" }]}>
+              محادثة
+            </Text>
+          </Pressable>
         </View>
       )}
 
@@ -391,6 +407,11 @@ const styles = StyleSheet.create({
     paddingVertical: 14, gap: 8,
   },
   rateBtnText: { color: "#FFF", fontSize: 15 },
+  chatBtn: {
+    flex: 1, flexDirection: "row-reverse", alignItems: "center", justifyContent: "center",
+    paddingVertical: 14, gap: 8,
+  },
+  chatBtnText: { color: "#FFF", fontSize: 15 },
   complaintBtn: {
     flex: 1, flexDirection: "row-reverse", alignItems: "center", justifyContent: "center",
     paddingVertical: 14, borderWidth: 1, gap: 8,

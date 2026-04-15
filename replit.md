@@ -45,6 +45,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
   - Bookings: filter by status, clickable cards navigate to order detail
   - Wallet: centered balance gradient card, top-up/withdraw buttons, loyalty points card with conversion (1pt=1 SAR), transaction history with filter tabs (الكل|إيداع|خصم|استرداد), colored icons per type
   - Profile: avatar with camera edit, name/phone, Absher verification badge, menu items (عناويني, إعدادات الإشعارات, اللغة, عن مناكير, سياسة الإلغاء, تسجيل الخروج in red)
+  - Booking Chat: header with salon name + reference, pinned collapsible booking summary (date/time/services/total), chat bubble UI (customer right/rose gold, salon left/grey, system centered/italic), text input bar with send + attachment
+  - File a Complaint: linked booking card (reference/salon/date read-only), category dropdown (5 options), description textarea (500 char max), photo upload (up to 3), submit with gradient button, 24hr supervisor review note
   - Rating: per-specialist 5-star selectors (rose gold fill), optional comment per specialist, overall experience rating, submit button
 - **Provider View** (accessible at /dashboard): Salon owner experience with plum-dominant headers
   - Provider Dashboard: plum gradient header with salon name, summary cards (today's bookings, monthly revenue, rating), upcoming bookings list with approve/reject for manual mode
