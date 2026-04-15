@@ -35,9 +35,15 @@ const colors = {
     roseGoldLight: "#D4A8AF",
     roseGoldDark: "#9A5A63",
     plumLight: "#6B2D62",
+
+    blush: "#F2D1D1",
+    dustyMauve: "#7A4970",
+    goldShimmer: "#D4A574",
+    roseMist: "#F5E1E4",
+    petalPink: "#FADCE3",
   },
 
-  radius: 16,
+  radius: 20,
 };
 
 export default colors;

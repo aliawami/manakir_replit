@@ -12,6 +12,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { EmptyState } from "@/components/EmptyState";
 import { SalonCard } from "@/components/SalonCard";
 import { salons } from "@/constants/data";
 import { useColors } from "@/hooks/useColors";
@@ -47,7 +48,7 @@ export default function SearchScreen() {
           styles.searchBar,
           {
             backgroundColor: colors.card,
-            borderRadius: colors.radius,
+            borderRadius: 9999,
             borderColor: colors.border,
           },
         ]}
@@ -80,15 +81,11 @@ export default function SearchScreen() {
           />
         )}
         ListEmptyComponent={
-          <View style={styles.empty}>
-            <Feather name="search" size={48} color={colors.mutedForeground} />
-            <Text style={[styles.emptyText, { color: colors.mutedForeground, fontFamily: "Tajawal_500Medium" }]}>
-              لا توجد نتائج
-            </Text>
-            <Text style={[styles.emptySubtext, { color: colors.mutedForeground, fontFamily: "Tajawal_400Regular" }]}>
-              جربي كلمات بحث مختلفة
-            </Text>
-          </View>
+          <EmptyState
+            icon="search"
+            title="لا توجد نتائج"
+            subtitle="جربي كلمات بحث مختلفة"
+          />
         }
       />
     </View>
@@ -106,7 +103,4 @@ const styles = StyleSheet.create({
   },
   searchInput: { flex: 1, fontSize: 14, textAlign: "right" },
   resultsList: { paddingHorizontal: 20 },
-  empty: { alignItems: "center", justifyContent: "center", paddingTop: 80, gap: 12 },
-  emptyText: { fontSize: 16 },
-  emptySubtext: { fontSize: 13 },
 });

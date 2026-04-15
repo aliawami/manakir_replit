@@ -4,7 +4,6 @@ import * as Haptics from "expo-haptics";
 import React, { useMemo, useState } from "react";
 import {
   Alert,
-  FlatList,
   Platform,
   Pressable,
   ScrollView,
@@ -14,6 +13,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { EmptyState } from "@/components/EmptyState";
 import { useBookings, type TransactionType } from "@/context/BookingsContext";
 import { useColors } from "@/hooks/useColors";
 
@@ -145,7 +145,7 @@ export default function WalletScreen() {
           onPress={handleWithdraw}
           style={({ pressed }) => [
             styles.actionBtn,
-            { backgroundColor: colors.card, borderColor: colors.border, borderRadius: colors.radius, opacity: pressed ? 0.8 : 1 },
+            { backgroundColor: colors.card, borderColor: colors.border, borderRadius: 9999, opacity: pressed ? 0.8 : 1 },
           ]}
         >
           <View style={[styles.actionIconCircle, { backgroundColor: colors.accent + "15" }]}>
@@ -159,7 +159,7 @@ export default function WalletScreen() {
           onPress={() => handleTopUp(100)}
           style={({ pressed }) => [
             styles.actionBtn,
-            { backgroundColor: colors.card, borderColor: colors.border, borderRadius: colors.radius, opacity: pressed ? 0.8 : 1 },
+            { backgroundColor: colors.card, borderColor: colors.border, borderRadius: 9999, opacity: pressed ? 0.8 : 1 },
           ]}
         >
           <View style={[styles.actionIconCircle, { backgroundColor: colors.primary + "15" }]}>
@@ -175,7 +175,7 @@ export default function WalletScreen() {
         <View style={styles.loyaltyHeader}>
           <Pressable
             onPress={handleConvertPoints}
-            style={[styles.convertBtn, { backgroundColor: colors.primary + "15", borderRadius: colors.radius - 6 }]}
+            style={[styles.convertBtn, { backgroundColor: colors.primary + "15", borderRadius: 9999 }]}
           >
             <Text style={[styles.convertBtnText, { color: colors.primary, fontFamily: "Tajawal_700Bold" }]}>
               حوّلي إلى رصيد
@@ -242,7 +242,7 @@ export default function WalletScreen() {
                 {
                   backgroundColor: txFilter === tab.key ? colors.primary : colors.card,
                   borderColor: txFilter === tab.key ? colors.primary : colors.border,
-                  borderRadius: colors.radius - 6,
+                  borderRadius: 9999,
                 },
               ]}
             >
@@ -262,12 +262,11 @@ export default function WalletScreen() {
         </View>
 
         {filteredTx.length === 0 ? (
-          <View style={styles.emptyTx}>
-            <Feather name="inbox" size={40} color={colors.mutedForeground} />
-            <Text style={[styles.emptyTxText, { color: colors.mutedForeground, fontFamily: "Tajawal_500Medium" }]}>
-              لا توجد معاملات
-            </Text>
-          </View>
+          <EmptyState
+            icon="inbox"
+            title="لا توجد معاملات"
+            subtitle="ستظهر معاملاتك هنا"
+          />
         ) : (
           filteredTx.map((tx) => (
             <View key={tx.id} style={[styles.txRow, { borderBottomColor: colors.border }]}>
@@ -350,8 +349,6 @@ const styles = StyleSheet.create({
   txFilterRow: { flexDirection: "row-reverse", gap: 8, marginBottom: 16 },
   txFilterPill: { paddingHorizontal: 14, paddingVertical: 7, borderWidth: 1 },
   txFilterText: { fontSize: 12 },
-  emptyTx: { alignItems: "center", paddingVertical: 40, gap: 12 },
-  emptyTxText: { fontSize: 14 },
   txRow: {
     flexDirection: "row-reverse", alignItems: "center", paddingVertical: 14,
     borderBottomWidth: 1, gap: 12,

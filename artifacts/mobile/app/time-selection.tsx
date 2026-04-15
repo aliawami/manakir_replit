@@ -90,7 +90,7 @@ export default function TimeSelectionScreen() {
                   {
                     backgroundColor: selectedDateIdx === i ? colors.primary : colors.card,
                     borderColor: selectedDateIdx === i ? colors.primary : colors.border,
-                    borderRadius: colors.radius,
+                    borderRadius: 9999,
                   },
                 ]}
               >
@@ -151,7 +151,7 @@ export default function TimeSelectionScreen() {
                         : slot.available
                           ? colors.roseGold
                           : colors.border,
-                      borderRadius: colors.radius - 4,
+                      borderRadius: 9999,
                       opacity: slot.available ? 1 : 0.5,
                     },
                   ]}
@@ -206,7 +206,7 @@ export default function TimeSelectionScreen() {
                     {
                       backgroundColor: selectedTime === label ? colors.primary : colors.card,
                       borderColor: selectedTime === label ? colors.primary : colors.roseGold,
-                      borderRadius: colors.radius - 4,
+                      borderRadius: 9999,
                     },
                   ]}
                 >
@@ -246,7 +246,7 @@ export default function TimeSelectionScreen() {
             colors={[colors.primary, colors.roseGoldDark]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
-            style={[styles.confirmBtn, { borderRadius: colors.radius }]}
+            style={[styles.confirmBtn, { borderRadius: 9999 }]}
           >
             <Text style={[styles.confirmBtnText, { fontFamily: "Tajawal_700Bold" }]}>
               مراجعة الحجز

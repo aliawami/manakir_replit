@@ -215,7 +215,7 @@ export default function RatingScreen() {
             colors={[colors.primary, colors.roseGoldDark]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
-            style={[styles.submitBtn, { borderRadius: colors.radius }]}
+            style={[styles.submitBtn, { borderRadius: 9999 }]}
           >
             <Text style={[styles.submitBtnText, { fontFamily: "Tajawal_700Bold" }]}>
               إرسال التقييم

@@ -95,10 +95,12 @@ export default function ProfileScreen() {
 
       <View style={[styles.profileCard, { backgroundColor: colors.card, borderRadius: colors.radius }]}>
         <View style={styles.avatarContainer}>
-          <View style={[styles.avatar, { backgroundColor: colors.roseGoldLight }]}>
-            <Text style={[styles.avatarText, { color: colors.primaryForeground, fontFamily: "Tajawal_700Bold" }]}>
-              ف
-            </Text>
+          <View style={[styles.avatarRing, { borderColor: colors.blush }]}>
+            <View style={[styles.avatar, { backgroundColor: colors.roseGoldLight }]}>
+              <Text style={[styles.avatarText, { color: colors.primaryForeground, fontFamily: "Tajawal_700Bold" }]}>
+                ف
+              </Text>
+            </View>
           </View>
           <Pressable style={[styles.cameraBtn, { backgroundColor: colors.primary }]}>
             <Feather name="camera" size={13} color="#FFF" />
@@ -152,7 +154,7 @@ export default function ProfileScreen() {
         }}
         style={({ pressed }) => [
           styles.providerBtn,
-          { backgroundColor: colors.plum, borderRadius: colors.radius, opacity: pressed ? 0.9 : 1 },
+          { backgroundColor: colors.plum, borderRadius: 9999, opacity: pressed ? 0.9 : 1 },
         ]}
       >
         <Feather name="briefcase" size={18} color="#FFF" />
@@ -185,8 +187,12 @@ const styles = StyleSheet.create({
     shadowColor: "#000", shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.06, shadowRadius: 8, elevation: 2,
   },
   avatarContainer: { marginBottom: 14 },
+  avatarRing: {
+    width: 92, height: 92, borderRadius: 46, borderWidth: 2.5, borderStyle: "dashed",
+    alignItems: "center", justifyContent: "center",
+  },
   avatar: {
-    width: 80, height: 80, borderRadius: 40, alignItems: "center", justifyContent: "center",
+    width: 76, height: 76, borderRadius: 38, alignItems: "center", justifyContent: "center",
   },
   avatarText: { fontSize: 32 },
   cameraBtn: {

@@ -304,5 +304,5 @@ const styles = StyleSheet.create({
     flex: 1, minHeight: 40, maxHeight: 100, paddingHorizontal: 14, paddingVertical: 10,
     fontSize: 14, textAlign: "right",
   },
-  sendBtn: { width: 40, height: 40, alignItems: "center", justifyContent: "center" },
+  sendBtn: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
 });

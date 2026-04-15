@@ -28,9 +28,10 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ## Manakir App (artifacts/mobile)
 
 - **Purpose**: Female-only beauty marketplace for Saudi Arabia connecting women with salons and freelance beauty artists
-- **Design**: Luxury-feminine aesthetic with RTL Arabic-first layout
-- **Colors**: Rose gold (#B76E79), warm cream (#FFF8F0), deep plum (#4A1942), charcoal (#2D2D2D)
+- **Design**: Luxury-feminine boutique aesthetic with RTL Arabic-first layout, pill-shaped buttons (borderRadius: 9999), rose gold gradient CTAs, botanical decorative accents, warm illustrated empty states, soft decorated avatars
+- **Colors**: Rose gold (#B76E79), warm cream (#FFF8F0), deep plum (#4A1942), charcoal (#2D2D2D), blush (#F2D1D1), dustyMauve (#7A4970), goldShimmer (#D4A574), roseMist (#F5E1E4), petalPink (#FADCE3)
 - **Typography**: Tajawal Arabic font (400/500/700 weights)
+- **Shared Components**: EmptyState (botanical ring decoration), GradientButton (pill-shaped gradient CTA), SoftAvatar (ring-decorated avatar)
 - **Navigation**: 5 bottom tabs — Home, Search, Bookings, Wallet, Profile
 - **State**: AsyncStorage for bookings and wallet persistence, React Context for shared state
 - **Screens**:

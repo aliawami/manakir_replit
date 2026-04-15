@@ -261,7 +261,7 @@ export default function OrderDetailScreen() {
             onPress={handleCancel}
             style={({ pressed }) => [
               styles.cancelBtn,
-              { borderColor: colors.destructive, borderRadius: colors.radius, opacity: pressed ? 0.8 : 1 },
+              { borderColor: colors.destructive, borderRadius: 9999, opacity: pressed ? 0.8 : 1 },
             ]}
           >
             <Feather name="x-circle" size={16} color={colors.destructive} />
@@ -273,7 +273,7 @@ export default function OrderDetailScreen() {
             onPress={handleChat}
             style={({ pressed }) => [
               styles.chatBtn,
-              { backgroundColor: colors.primary, borderRadius: colors.radius, opacity: pressed ? 0.9 : 1 },
+              { backgroundColor: colors.primary, borderRadius: 9999, opacity: pressed ? 0.9 : 1 },
             ]}
           >
             <Feather name="message-circle" size={16} color="#FFF" />
@@ -299,7 +299,7 @@ export default function OrderDetailScreen() {
             onPress={handleComplaint}
             style={({ pressed }) => [
               styles.complaintBtn,
-              { borderColor: colors.mutedForeground, borderRadius: colors.radius, opacity: pressed ? 0.8 : 1 },
+              { borderColor: colors.mutedForeground, borderRadius: 9999, opacity: pressed ? 0.8 : 1 },
             ]}
           >
             <Text style={[styles.complaintBtnText, { color: colors.mutedForeground, fontFamily: "Tajawal_500Medium" }]}>
@@ -310,7 +310,7 @@ export default function OrderDetailScreen() {
             onPress={handleRate}
             style={({ pressed }) => [
               styles.rateBtn,
-              { backgroundColor: colors.primary, borderRadius: colors.radius, opacity: pressed ? 0.9 : 1 },
+              { backgroundColor: colors.primary, borderRadius: 9999, opacity: pressed ? 0.9 : 1 },
             ]}
           >
             <Feather name="star" size={16} color="#FFF" />
@@ -399,22 +399,22 @@ const styles = StyleSheet.create({
   },
   cancelBtn: {
     flex: 1, flexDirection: "row-reverse", alignItems: "center", justifyContent: "center",
-    paddingVertical: 14, borderWidth: 1.5, gap: 8,
+    paddingVertical: 14, borderWidth: 1.5, gap: 8, borderRadius: 9999,
   },
   cancelBtnText: { fontSize: 15 },
   rateBtn: {
     flex: 1, flexDirection: "row-reverse", alignItems: "center", justifyContent: "center",
-    paddingVertical: 14, gap: 8,
+    paddingVertical: 14, gap: 8, borderRadius: 9999,
   },
   rateBtnText: { color: "#FFF", fontSize: 15 },
   chatBtn: {
     flex: 1, flexDirection: "row-reverse", alignItems: "center", justifyContent: "center",
-    paddingVertical: 14, gap: 8,
+    paddingVertical: 14, gap: 8, borderRadius: 9999,
   },
   chatBtnText: { color: "#FFF", fontSize: 15 },
   complaintBtn: {
     flex: 1, flexDirection: "row-reverse", alignItems: "center", justifyContent: "center",
-    paddingVertical: 14, borderWidth: 1, gap: 8,
+    paddingVertical: 14, borderWidth: 1, gap: 8, borderRadius: 9999,
   },
   complaintBtnText: { fontSize: 14 },
 });

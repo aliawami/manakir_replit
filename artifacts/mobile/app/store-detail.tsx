@@ -298,7 +298,7 @@ export default function StoreDetailScreen() {
                           styles.addBtn,
                           {
                             backgroundColor: isInCart(service.id) ? colors.primary : colors.primary + "15",
-                            borderRadius: colors.radius - 6,
+                            borderRadius: 9999,
                           },
                         ]}
                       >
@@ -342,7 +342,7 @@ export default function StoreDetailScreen() {
               colors={[colors.primary, colors.roseGoldDark]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
-              style={[styles.nextBtn, { borderRadius: colors.radius }]}
+              style={[styles.nextBtn, { borderRadius: 9999 }]}
             >
               <Feather name="arrow-left" size={18} color="#FFF" />
               <Text style={[styles.nextBtnText, { fontFamily: "Tajawal_700Bold" }]}>التالي</Text>

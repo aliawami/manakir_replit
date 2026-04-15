@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { EmptyState } from "@/components/EmptyState";
 import { useBookings, type CompletedBooking } from "@/context/BookingsContext";
 import { useColors } from "@/hooks/useColors";
 
@@ -126,7 +127,7 @@ export default function BookingsScreen() {
               styles.filterPill,
               {
                 backgroundColor: filter === f.key ? colors.primary : colors.card,
-                borderRadius: colors.radius - 4,
+                borderRadius: 9999,
                 borderColor: filter === f.key ? colors.primary : colors.border,
               },
             ]}
@@ -153,15 +154,11 @@ export default function BookingsScreen() {
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => <BookingCard booking={item} />}
         ListEmptyComponent={
-          <View style={styles.empty}>
-            <Feather name="calendar" size={48} color={colors.mutedForeground} />
-            <Text style={[styles.emptyText, { color: colors.mutedForeground, fontFamily: "Tajawal_500Medium" }]}>
-              لا توجد حجوزات
-            </Text>
-            <Text style={[styles.emptySubtext, { color: colors.mutedForeground, fontFamily: "Tajawal_400Regular" }]}>
-              ابدأي بحجز خدمة من صالون
-            </Text>
-          </View>
+          <EmptyState
+            icon="calendar"
+            title="لا توجد حجوزات"
+            subtitle="ابدأي بحجز خدمة من صالون"
+          />
         }
       />
     </View>
@@ -198,7 +195,4 @@ const styles = StyleSheet.create({
     borderTopWidth: 1, borderTopColor: "rgba(0,0,0,0.05)", paddingTop: 12,
   },
   bookingTotal: { fontSize: 17 },
-  empty: { alignItems: "center", justifyContent: "center", paddingTop: 80, gap: 12 },
-  emptyText: { fontSize: 16 },
-  emptySubtext: { fontSize: 13 },
 });

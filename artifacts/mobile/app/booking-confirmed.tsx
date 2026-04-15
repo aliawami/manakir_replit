@@ -119,7 +119,7 @@ export default function BookingConfirmedScreen() {
               colors={[colors.primary, colors.roseGoldDark]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
-              style={[styles.primaryBtn, { borderRadius: colors.radius }]}
+              style={[styles.primaryBtn, { borderRadius: 9999 }]}
             >
               <Feather name="file-text" size={16} color="#FFF" />
               <Text style={[styles.primaryBtnText, { fontFamily: "Tajawal_700Bold" }]}>
@@ -132,7 +132,7 @@ export default function BookingConfirmedScreen() {
             onPress={() => router.dismissAll()}
             style={({ pressed }) => [
               styles.secondaryBtn,
-              { borderColor: colors.primary, borderRadius: colors.radius, opacity: pressed ? 0.8 : 1 },
+              { borderColor: colors.primary, borderRadius: 9999, opacity: pressed ? 0.8 : 1 },
             ]}
           >
             <Feather name="home" size={16} color={colors.primary} />

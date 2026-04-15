@@ -224,7 +224,7 @@ export default function ReviewConfirmScreen() {
           {!walletSufficient && (
             <Pressable
               onPress={() => router.push("/(tabs)/wallet")}
-              style={[styles.topUpLink, { backgroundColor: colors.primary + "12", borderRadius: colors.radius - 6 }]}
+              style={[styles.topUpLink, { backgroundColor: colors.primary + "12", borderRadius: 9999 }]}
             >
               <Feather name="plus-circle" size={14} color={colors.primary} />
               <Text style={[styles.topUpText, { color: colors.primary, fontFamily: "Tajawal_500Medium" }]}>
@@ -254,7 +254,7 @@ export default function ReviewConfirmScreen() {
             colors={walletSufficient ? [colors.primary, colors.roseGoldDark] : [colors.mutedForeground, colors.mutedForeground]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
-            style={[styles.confirmBtn, { borderRadius: colors.radius }]}
+            style={[styles.confirmBtn, { borderRadius: 9999 }]}
           >
             <Text style={[styles.confirmBtnText, { fontFamily: "Tajawal_700Bold" }]}>
               تأكيد الحجز

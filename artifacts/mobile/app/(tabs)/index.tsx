@@ -62,7 +62,7 @@ export default function HomeScreen() {
             styles.searchBar,
             {
               backgroundColor: colors.card,
-              borderRadius: colors.radius,
+              borderRadius: 9999,
               borderColor: colors.border,
             },
           ]}
@@ -89,7 +89,7 @@ export default function HomeScreen() {
               {
                 backgroundColor: selectedFilter === chip.key ? colors.primary : colors.card,
                 borderColor: selectedFilter === chip.key ? colors.primary : colors.border,
-                borderRadius: colors.radius,
+                borderRadius: 9999,
               },
             ]}
           >
@@ -127,6 +127,9 @@ export default function HomeScreen() {
           <View style={styles.promoDecor}>
             <View style={[styles.decorCircle, styles.decorCircle1]} />
             <View style={[styles.decorCircle, styles.decorCircle2]} />
+            <View style={[styles.decorCircle, styles.decorCircle3]} />
+            <View style={[styles.decorPetal, styles.petal1]} />
+            <View style={[styles.decorPetal, styles.petal2]} />
           </View>
         </LinearGradient>
       </View>
@@ -281,6 +284,30 @@ const styles = StyleSheet.create({
     height: 80,
     left: 50,
     bottom: -10,
+  },
+  decorCircle3: {
+    width: 50,
+    height: 50,
+    right: -15,
+    top: 30,
+  },
+  decorPetal: {
+    position: "absolute",
+    borderRadius: 100,
+    backgroundColor: "rgba(255,255,255,0.05)",
+    transform: [{ rotate: "45deg" }],
+  },
+  petal1: {
+    width: 30,
+    height: 60,
+    left: 30,
+    bottom: 20,
+  },
+  petal2: {
+    width: 20,
+    height: 45,
+    right: 40,
+    top: 10,
   },
   salonSection: {
     marginBottom: 24,

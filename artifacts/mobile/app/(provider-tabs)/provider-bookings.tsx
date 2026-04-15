@@ -83,7 +83,7 @@ export default function ProviderBookingsScreen() {
               {
                 backgroundColor: filter === f.key ? colors.plum : colors.card,
                 borderColor: filter === f.key ? colors.plum : colors.border,
-                borderRadius: colors.radius - 6,
+                borderRadius: 9999,
               },
             ]}
           >

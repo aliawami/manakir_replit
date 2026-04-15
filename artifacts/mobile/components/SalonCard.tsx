@@ -31,11 +31,13 @@ export function SalonCard({ salon, onPress }: Props) {
         },
       ]}
     >
-      <View style={[styles.imagePlaceholder, { backgroundColor: colors.secondary, borderRadius: colors.radius - 4 }]}>
-        <View style={[styles.initialCircle, { backgroundColor: colors.roseGoldLight }]}>
-          <Text style={[styles.initialText, { color: colors.primaryForeground, fontFamily: "Tajawal_700Bold" }]}>
-            {salon.nameAr.charAt(0)}
-          </Text>
+      <View style={[styles.imagePlaceholder, { backgroundColor: colors.roseMist, borderRadius: colors.radius }]}>
+        <View style={[styles.avatarRing, { borderColor: colors.blush }]}>
+          <View style={[styles.initialCircle, { backgroundColor: colors.roseGoldLight }]}>
+            <Text style={[styles.initialText, { color: colors.primaryForeground, fontFamily: "Tajawal_700Bold" }]}>
+              {salon.nameAr.charAt(0)}
+            </Text>
+          </View>
         </View>
       </View>
 
@@ -134,6 +136,10 @@ const styles = StyleSheet.create({
   distanceText: {
     fontSize: 12,
   },
+  avatarRing: {
+    width: 56, height: 56, borderRadius: 28, borderWidth: 2,
+    alignItems: "center", justifyContent: "center",
+  },
   homeVisitBadge: {
     flexDirection: "row-reverse",
     alignItems: "center",
@@ -141,6 +147,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     gap: 4,
+    borderRadius: 9999,
   },
   homeVisitText: {
     fontSize: 11,

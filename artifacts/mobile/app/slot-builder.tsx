@@ -122,7 +122,7 @@ export default function SlotBuilderScreen() {
                   <View
                     style={[
                       styles.personField,
-                      { backgroundColor: colors.secondary, borderRadius: colors.radius - 6 },
+                      { backgroundColor: colors.secondary, borderRadius: 9999 },
                     ]}
                   >
                     <TextInput
@@ -145,7 +145,7 @@ export default function SlotBuilderScreen() {
                         {
                           backgroundColor: !specialist ? colors.primary + "15" : colors.secondary,
                           borderColor: !specialist ? colors.primary : "transparent",
-                          borderRadius: colors.radius - 6,
+                          borderRadius: 9999,
                         },
                       ]}
                     >
@@ -165,7 +165,7 @@ export default function SlotBuilderScreen() {
                           {
                             backgroundColor: specialist?.id === sp.id ? colors.primary + "15" : colors.secondary,
                             borderColor: specialist?.id === sp.id ? colors.primary : "transparent",
-                            borderRadius: colors.radius - 6,
+                            borderRadius: 9999,
                           },
                         ]}
                       >
@@ -200,7 +200,7 @@ export default function SlotBuilderScreen() {
 
         <Pressable
           onPress={() => router.back()}
-          style={[styles.addMoreBtn, { borderColor: colors.primary, borderRadius: colors.radius }]}
+          style={[styles.addMoreBtn, { borderColor: colors.primary, borderRadius: 9999 }]}
         >
           <Text style={[styles.addMoreText, { color: colors.primary, fontFamily: "Tajawal_700Bold" }]}>
             + أضيفي خدمة أخرى
@@ -226,7 +226,7 @@ export default function SlotBuilderScreen() {
             colors={[colors.primary, colors.roseGoldDark]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
-            style={[styles.chooseTimeBtn, { borderRadius: colors.radius }]}
+            style={[styles.chooseTimeBtn, { borderRadius: 9999 }]}
           >
             <Feather name="arrow-left" size={18} color="#FFF" />
             <Text style={[styles.chooseTimeBtnText, { fontFamily: "Tajawal_700Bold" }]}>

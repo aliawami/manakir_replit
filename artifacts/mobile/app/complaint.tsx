@@ -289,7 +289,7 @@ export default function ComplaintScreen() {
             colors={[colors.primary, colors.roseGoldDark]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
-            style={[styles.submitBtn, { borderRadius: colors.radius }]}
+            style={[styles.submitBtn, { borderRadius: 9999 }]}
           >
             <Text style={[styles.submitBtnText, { fontFamily: "Tajawal_700Bold" }]}>
               إرسال الشكوى
@@ -367,6 +367,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20, paddingTop: 12, borderTopWidth: 1,
     shadowColor: "#000", shadowOffset: { width: 0, height: -4 }, shadowOpacity: 0.06, shadowRadius: 12, elevation: 8,
   },
-  submitBtn: { alignItems: "center", justifyContent: "center", paddingVertical: 16 },
+  submitBtn: { alignItems: "center", justifyContent: "center", paddingVertical: 16, borderRadius: 9999 },
   submitBtnText: { color: "#FFF", fontSize: 17 },
 });
